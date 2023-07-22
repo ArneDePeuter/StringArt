@@ -6,7 +6,7 @@ def test():
     extension = "jpg"
     file = f"./input/{name}.{extension}"
     output = f"./output_{name}/"
-    #TODO nail placement make absolute
+    #TODO nail placement make absolutee
     p = Process(filename=file,
                 width=5000,
                 height=5000,
