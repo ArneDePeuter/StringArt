@@ -2,17 +2,17 @@ from app import create_app, teardown_app
 from string_lib import Process
 
 def test():
-    name = "sqr"
-    extension = "png"
+    name = "obamaman"
+    extension = "jpg"
     file = f"./input/{name}.{extension}"
     output = f"./output_{name}/"
-    #TODO nail placement make absolutee
+
     p = Process(filename=file,
                 width=5000,
                 height=5000,
                 threshold_min=100,
                 threshold_max=200,
-                nail_amount=1200,
+                nail_amount=600,
                 min_distance=0,
                 max_distance=1000000,
                 nail_limit=10,

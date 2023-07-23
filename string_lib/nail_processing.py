@@ -17,7 +17,7 @@ def add_circle_nails(nails, nail_amount, width, height):
         nails.append([math.floor(x), math.floor(y)])
     return nails
 
-def add_countour_nails(nails, nail_amount, image, threshold_min, threshold_max):
+def add_countour_nails(nail_amount, image, threshold_min, threshold_max):
     grey = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     ret, thresh = cv2.threshold(grey, threshold_min, threshold_max, 0)
     cnts, _ = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
@@ -27,21 +27,28 @@ def add_countour_nails(nails, nail_amount, image, threshold_min, threshold_max):
         perimeter = cv2.arcLength(contour, closed=True)
         total_perimeter += perimeter
     
-    for contour in cnts:
-        perimeter = cv2.arcLength(contour, closed=True)
+    requested_nail_amount = nail_amount
+    nails = []
+    while True:
+        for contour in cnts:
+            perimeter = cv2.arcLength(contour, closed=True)
 
-        num_nails_per_contour = int(nail_amount * (perimeter / total_perimeter))
-        if num_nails_per_contour < 1:
-            continue
+            num_nails_per_contour = int(nail_amount * (perimeter / total_perimeter))
+            if num_nails_per_contour < 1:
+                continue
 
-        num_points = len(contour)
-        step_size = max(num_points // num_nails_per_contour, 1)
+            num_points = len(contour)
+            step_size = max(num_points // num_nails_per_contour, 1)
 
-        for i in range(0, num_points, step_size):
-            x_nail, y_nail = contour[i][0]
-            nails.append([x_nail, y_nail])
-
-    return nails
+            for i in range(0, num_points, step_size):
+                x_nail, y_nail = contour[i][0]
+                nails.append([x_nail, y_nail])
+        
+        if len(nails) >= requested_nail_amount:
+            return nails[0:len(nails)-1]
+        else:
+            nails = []
+            nail_amount += 1
 
 def crop_circle(image):
     w, h, c = image.shape
@@ -55,8 +62,7 @@ def crop_circle(image):
 def init_nails(image, threshold_min, threshold_max, nail_amount):
     w, h, c = image.shape
 
-    nails = []
-    add_countour_nails(nails, nail_amount, crop_circle(copy.deepcopy(image)), threshold_min, threshold_max)
+    nails = add_countour_nails(nail_amount, crop_circle(copy.deepcopy(image)), threshold_min, threshold_max)
 
     return nails
 

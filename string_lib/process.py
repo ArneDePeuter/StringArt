@@ -19,8 +19,7 @@ class Process:
 
         self.init_images()
 
-        self.nails = init_nails(self.input_image, threshold_min, threshold_max, nail_amount)  
-        print(len(self.nails))  
+        self.nails = init_nails(self.input_image, threshold_min, threshold_max, nail_amount)   
         create_nail_img(outputfolder+"nailimg.jpg", self.nails, width, height)
         
         self.order = [random.randint(0, len(self.nails)-1)]
