@@ -2,8 +2,8 @@ from app import create_app, teardown_app
 from string_lib import Process
 
 def test():
-    name = "obamaman"
-    extension = "jpg"
+    name = "sqr"
+    extension = "png"
     file = f"./input/{name}.{extension}"
     output = f"./output_{name}/"
     #TODO nail placement make absolutee
