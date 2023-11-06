@@ -1,35 +1,19 @@
-from app import create_app, teardown_app
-from string_lib import Process
+from string_lib import NailImage, Thread, init_nails_circle, init_image_array
 
-def test():
-    name = "obamaman"
-    extension = "jpg"
-    file = f"./input/{name}.{extension}"
-    output = f"./output_{name}/"
+input_file = "input/obamaman.jpg"
+resize = 2
+nail_amount = 300
+max_connections = 20
+thread_length = float("inf")
+thread_width = 0
 
-    p = Process(filename=file,
-                width=5000,
-                height=5000,
-                threshold_min=100,
-                threshold_max=200,
-                nail_amount=600,
-                min_distance=0,
-                max_distance=1000000,
-                nail_limit=10,
-                line_threshold=255,
-                outputfolder=output)
-    
-    while True:
-        p.next(100)
-        p.update_images()
-        print(f"update {p.counter}")
-        if p.done:
-            print(f"done, did {p.counter} connections!")
-            return
+def main():
+    image_array = init_image_array(input_file, resize)
+    nails = init_nails_circle(width=image_array.shape[0], height=image_array.shape[1], nail_amount=300, max_connections=max_connections)
+    thread = Thread(length=thread_length, width=thread_width)
+    nail_image = NailImage(image_array, thread, nails)
+    nail_image.next_n(n=10000)
+    nail_image.output("output/obamaman.jpg")
 
 if __name__ == "__main__":
-    test()
-
-    # app = create_app()
-    # app.run()
-    # teardown_app()
+    main()
